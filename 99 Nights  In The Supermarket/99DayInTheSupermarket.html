@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+    <meta name="viewport" content="width=400, initial-scale=1">
+    <style>
+        body {
+          margin: 0;
+          padding: 0;
+          background: linear-gradient(110deg, #181e2b 60%, #354ea4 100%);
+          min-height: 100vh;
+          font-family: 'Segoe UI', sans-serif;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          flex-direction: column;
+          overflow: hidden;
+        }
+        .center {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          width: 100vw;
+          min-height: 100vh;
+          position: relative;
+          justify-content: center;
+        }
+        .sword-container {
+          margin-top: 38px;
+          position: relative;
+          z-index: 3;
+          cursor: pointer;
+          user-select: none;
+          height: 270px;
+          width: 110px;
+          display: flex;
+          align-items: flex-start;
+          justify-content: center;
+        }
+        .sword-figure {
+          width: 90px;
+          height: 250px;
+          display: block;
+          filter: drop-shadow(0 0 28px #b9ddff33);
+          position: absolute;
+          left: 10px;
+          top: 0;
+          z-index: 2;
+          transition: transform .21s cubic-bezier(.6,0,.3,1.3), filter .21s;
+        }
+        .sword-container:hover .sword-figure {
+          transform: scale(1.08) rotate(-3deg);
+          filter: drop-shadow(0 0 46px #b9ddff77);
+        }
+        .sword-container.melt .sword-figure {
+          animation: sword-melt 0.85s cubic-bezier(.3,1.7,.6,1.1) forwards;
+          filter: blur(2.2px) brightness(1.1);
+        }
+        @keyframes sword-melt {
+          0%   { transform: scale(1) translateY(0) rotate(0);}
+          30%  { transform: scale(1.01,0.98) translateY(10px) rotate(2deg);}
+          60%  { transform: scale(1.05,0.93) translateY(60px) rotate(-8deg);}
+          80%  { transform: scale(1.18,0.45) translateY(140px) rotate(-13deg);}
+          100% { transform: scale(1.26,0.08) translateY(210px) rotate(-17deg);}
+        }
+        /* Schmelz-Tropfen Animation */
+        .melt-drops {
+          position: absolute;
+          left: 53px;
+          top: 220px;
+          z-index: 4;
+          pointer-events: none;
+          opacity: 0;
+          transition: opacity .13s;
+        }
+        .sword-container.melt .melt-drops {
+          opacity: 1;
+          animation: drops-anim .75s .19s cubic-bezier(.4,1.7,.5,1) forwards;
+        }
+        @keyframes drops-anim {
+          0% { opacity: 0;}
+          10% { opacity: 0.52;}
+          35% { opacity: 1;}
+          100% { opacity: 0;}
+        }
+        /* Login */
+        .login-box {
+          margin-top: 44px;
+          background: rgba(255,255,255,0.13);
+          box-shadow: 0 8px 54px 14px rgba(64,128,247,0.22), 0 1.5px 10px rgba(64,128,247,0.12);
+          border-radius: 28px;
+          backdrop-filter: blur(18px) saturate(170%);
+          border: 2px solid rgba(255,255,255,0.15);
+          padding: 36px 22px 30px 22px;
+          width: 330px;
+          display: flex;
+          flex-direction: column;
+          gap: 17px;
+          align-items: center;
+          opacity: 0;
+          transform: translateY(48px) scale(0.98);
+          pointer-events: none;
+          transition: opacity .8s, transform .7s cubic-bezier(.7,0,.3,1.2);
+          z-index: 10;
+        }
+        .login-box.visible {
+          opacity: 1;
+          pointer-events: all;
+          transform: translateY(0) scale(1.03);
+          transition-delay: .08s;
+        }
+        .login-title {
+          font-size: 1.5rem;
+          font-weight: 700;
+          color: #fff;
+          letter-spacing: 0.01em;
+          text-shadow: 0 1px 15px #2466f7cc;
+          margin-bottom: 10px;
+          background: linear-gradient(90deg, #2466f7, #53a6ff 70%);
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+        }
+        .login-box input {
+          width: 100%;
+          padding: 13px 40px 13px 14px;
+          border: none;
+          border-radius: 12px;
+          font-size: 17px;
+          background: rgba(255,255,255,0.23);
+          color: #233;
+          outline: none;
+          transition: box-shadow .24s, background .18s;
+          box-shadow: 0 2px 12px rgba(36,102,247,0.10);
+          position: relative;
+          margin-bottom: 2px;
+        }
+        .login-box input:focus {
+          background: rgba(255,255,255,0.33);
+          box-shadow: 0 0 0 2px #2466f7bb;
+        }
+        .input-icon {
+          position: absolute;
+          left: 14px;
+          top: 50%;
+          transform: translateY(-50%);
+          width: 20px;
+          height: 20px;
+          opacity: .70;
+          pointer-events: none;
+        }
+        .input-wrapper {
+          width: 100%;
+          position: relative;
+          margin-bottom: 12px;
+        }
+        .login-box button {
+          width: 100%;
+          padding: 14px 0;
+          background: linear-gradient(90deg, #2466f7 60%, #53a6ff 100%);
+          color: #fff;
+          border: none;
+          border-radius: 12px;
+          font-size: 18px;
+          font-weight: bold;
+          cursor: pointer;
+          letter-spacing: .5px;
+          box-shadow: 0 2px 24px #2466f733;
+          transition: background .22s, box-shadow .22s, transform .13s;
+          margin-top: 6px;
+        }
+        .login-box button:hover {
+          background: linear-gradient(90deg, #53a6ff 40%, #2466f7 100%);
+          box-shadow: 0 2px 28px #2466f766, 0 0 0 2px #2466f799;
+          transform: scale(1.03);
+        }
+        .login-box .fail {
+          color: #ff5555;
+          font-weight: bold;
+          margin-top: 8px;
+        }
+        .login-box .forgot {
+          color: #d7e4ff;
+          opacity: .7;
+          font-size: 13px;
+          text-decoration: none;
+          align-self: flex-end;
+          margin-top: -7px;
+          margin-bottom: 2px;
+          transition: color .22s;
+        }
+        .login-box .forgot:hover {
+          color: #fff;
+          text-decoration: underline;
+        }
+        @media (max-width: 420px) {
+          .login-box { width: 96vw; min-width: 0; padding: 24px 4vw;}
+          .sword-figure { width: 76vw; }
+        }
+    </style>
+</head>
+<body>
+<div class="center">
+    <div class="sword-container" id="swordContainer">
+        <!-- Schwert SVG -->
+        <svg class="sword-figure" viewBox="0 0 90 250">
+            <!-- Parierstange -->
+            <rect x="23" y="52" width="44" height="12" rx="6" fill="#e5c15d" stroke="#b99a3c" stroke-width="2"/>
+            <!-- Griff -->
+            <rect x="39" y="197" width="12" height="45" rx="5" fill="#604c29"/>
+            <rect x="40" y="242" width="10" height="5" rx="2" fill="#a89c8c"/>
+            <!-- Knauf -->
+            <ellipse cx="45" cy="250" rx="10" ry="7" fill="#d1ccc3" stroke="#a89c8c" stroke-width="2"/>
+            <!-- Klinge -->
+            <rect x="35" y="60" width="20" height="145" rx="9" fill="#b9ddff" stroke="#a3bfe5" stroke-width="2"/>
+            <polygon points="35,60 55,60 45,12" fill="#eaf6ff" stroke="#a3bfe5" stroke-width="2"/>
+            <!-- Mittenlinie -->
+            <rect x="44" y="65" width="2" height="128" rx="1" fill="#eaf6ff" opacity="0.73"/>
+        </svg>
+        <!-- Schmelz-Tropfen -->
+        <svg class="melt-drops" width="30" height="42">
+            <ellipse cx="16" cy="8" rx="5" ry="8" fill="#b9ddff" opacity="0.7">
+                <animate attributeName="cy" values="8;24;38" dur="0.82s" repeatCount="1" fill="freeze"/>
+                <animate attributeName="opacity" values="0.7;0.98;0" dur="0.82s" repeatCount="1" fill="freeze"/>
+            </ellipse>
+            <ellipse cx="9" cy="8" rx="3" ry="4" fill="#eaf6ff" opacity="0.6">
+                <animate attributeName="cy" values="8;17;37" dur="0.7s" repeatCount="1" fill="freeze"/>
+                <animate attributeName="opacity" values="0.6;0.9;0" dur="0.7s" repeatCount="1" fill="freeze"/>
+            </ellipse>
+        </svg>
+    </div>
+    <form class="login-box" id="loginBox" autocomplete="on">
+        <div class="login-title">Login</div>
+        <div class="input-wrapper">
+            <svg class="input-icon" viewBox="0 0 20 20">
+                <circle cx="10" cy="7" r="4.4" fill="#2466f7"/>
+                <ellipse cx="10" cy="16" rx="6.8" ry="3.2" fill="#2466f7" />
+            </svg>
+            <input type="text" id="username" placeholder="Benutzername" autocomplete="username" required>
+        </div>
+        <div class="input-wrapper">
+            <svg class="input-icon" viewBox="0 0 20 20">
+                <rect x="4" y="7" width="12" height="7" rx="2.5" fill="#2466f7"/>
+                <rect x="8.2" y="10" width="3.6" height="3.5" rx="1" fill="#fff"/>
+                <ellipse cx="10" cy="8.5" rx="3" ry="2" fill="#fff" opacity=".7"/>
+            </svg>
+            <input type="password" id="password" placeholder="Passwort" autocomplete="current-password" required>
+        </div>
+        <a class="forgot" href="#">Passwort vergessen?</a>
+        <button type="submit">Login</button>
+        <div class="fail" id="loginFail" style="display:none;"></div>
+    </form>
+</div>
+<script>
+    // Benutzerverwaltung (Demo)
+    let credentials = [
+      { username: "tristan", password: "roblox2025" },
+      { username: "gast", password: "roblox" }
+    ];
+    if(localStorage.robloxAccounts) {
+      try { credentials = JSON.parse(localStorage.robloxAccounts); } catch {}
+    }
+
+    // Schwert-Animation & Login
+    const swordContainer = document.getElementById('swordContainer');
+    const loginBox = document.getElementById('loginBox');
+    let swordState = 'idle';
+
+    swordContainer.addEventListener('click', () => {
+      if (swordState !== 'idle') return;
+      swordState = 'melt';
+      swordContainer.classList.add('melt');
+      setTimeout(() => {
+        loginBox.classList.add('visible');
+      }, 600);
+      setTimeout(() => {
+        swordContainer.style.visibility = "hidden";
+      }, 1200);
+    });
+
+    // LOGIN
+    loginBox.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const user = loginBox.username.value.trim();
+      const pass = loginBox.password.value;
+      const fail = document.getElementById('loginFail');
+      const found = credentials.find(c => c.username === user && c.password === pass);
+
+      if(found) {
+        localStorage.robloxLoggedInUser = user;
+        window.location.href = "roblox.html";
+      } else {
+        fail.textContent = "Falscher Benutzername oder Passwort!";
+        fail.style.display = "";
+      }
+    });
+</script>
+</body>
+</html>

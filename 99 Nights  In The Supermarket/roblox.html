@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>99 Nächte im Supermarkt – Roblox Game & Team</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(110deg, #1a202d 70%, #4aafc8 100%);
+            color: #fff;
+            margin: 0;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 950px;
+            margin: 2rem auto 3rem auto;
+            background: rgba(0,0,0,0.42);
+            border-radius: 22px;
+            box-shadow: 0 8px 42px #0003;
+            padding: 38px 32px 46px 32px;
+        }
+        h1 {
+            color: #ffe066;
+            font-size: 2em;
+            text-align: center;
+            margin-bottom: 0.5em;
+        }
+        .night-count {
+            font-size: 1.1em;
+            background: rgba(255,224,102,0.13);
+            color: #ffe066;
+            border-radius: 8px;
+            padding: 3px 12px;
+            display: inline-block;
+            margin-bottom: 16px;
+            margin-top: 8px;
+        }
+        .game-img {
+            width: 100%;
+            max-width: 520px;
+            border-radius: 13px;
+            margin: 0 auto 30px auto;
+            box-shadow: 0 2px 12px #24242433;
+            display: block;
+        }
+        .section {
+            margin-bottom: 32px;
+        }
+        .section-title {
+            color: #ffe066;
+            margin-top: 1em;
+            margin-bottom: 0.7em;
+            font-size: 1.35em;
+            border-bottom: 1.5px solid #ffe06633;
+            padding-bottom: 3px;
+        }
+        ul {
+            margin: 0.5em 0 0.7em 1.5em;
+        }
+        a.roblox-link {
+            color: #ffe066;
+            font-weight: bold;
+            text-decoration: underline;
+            font-size: 1.14em;
+        }
+        a.roblox-link:hover { color: #fff; }
+        .team-list {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+            justify-content: flex-start;
+        }
+        .team-member {
+            background: #e3eafc11;
+            padding: 1rem;
+            border-radius: 0.75rem;
+            text-align: center;
+            width: 170px;
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 8px rgba(26,35,126,0.06);
+        }
+        .team-member img {
+            width: 72px;
+            height: 72px;
+            object-fit: cover;
+            border-radius: 50%;
+            margin-bottom: 6px;
+            border: 2px solid #1a237e22;
+        }
+        .team-member h3 {
+            margin: 0.5rem 0 0.2rem;
+            font-size: 1.05rem;
+            color: #ffe066;
+        }
+        .team-member p {
+            margin: 0;
+            font-size: 0.96rem;
+            color: #c5e3ff;
+        }
+        .updates-list, .events-list {
+            list-style: none;
+            padding: 0;
+        }
+        .updates-list li, .events-list li {
+            background: #262c36;
+            margin-bottom: 0.8em;
+            padding: 1em;
+            border-radius: 0.5em;
+            box-shadow: 0 1px 4px #3949ab0a;
+        }
+        .update-date, .event-date {
+            font-weight: bold;
+            color: #ffe066;
+            display: block;
+            margin-bottom: 2px;
+        }
+        .event-info {
+            color: #c5e3ff;
+            font-size: 0.97em;
+        }
+        .footer {
+            margin-top: 30px;
+            color: #c5e3ff;
+            font-size: 0.97em;
+            opacity: .7;
+            text-align: center;
+        }
+        @media (max-width: 700px) {
+            .container { padding: 14px 2vw 22px 2vw; }
+            .team-list { flex-direction: column; align-items: center; gap: 1.3rem; }
+            .team-member { width: 98%; }
+            h1 { font-size: 1.22em; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>99 Nächte im Supermarkt</h1>
+    <div class="night-count" id="nightCount"></div>
+    <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=600&q=80" alt="Supermarkt Game Bild" class="game-img">
+
+    <!-- Team Section -->
+    <div class="section">
+        <h2 class="section-title">Unser Team</h2>
+        <div class="team-list">
+            <div class="team-member">
+                <img src="" alt="Comming Soon">
+                <h3>MossyStone</h3>
+                <p>Projektleitung</p>
+            </div>
+            <div class="team-member">
+                <img src="" alt="Comming Soon">
+                <h3>Comming Soon</h3>
+                <p>Design</p>
+            </div>
+            <div class="team-member">
+                <img src="" alt="Comming Soon">
+                <h3>Comming Soon</h3>
+                <p>Entwicklung</p>
+            </div>
+            <!-- Weitere Mitglieder hier einfügen -->
+        </div>
+    </div>
+
+    <!-- Updates Section -->
+    <div class="section">
+        <h2 class="section-title">Neuigkeiten & Updates</h2>
+        <ul class="updates-list">
+            <li>
+                <span class="update-date">24.10.2025</span>
+                <strong>Comming Soon</strong><br>
+
+            </li>
+            <li>
+                <span class="update-date">0.0.0</span>
+                <strong>Comming Soon</strong><br>
+
+            </li>
+            <li>
+                <span class="update-date">24.10.2025</span>
+                <strong>Website-Launch</strong><br>
+                Die offizielle Seite ist In Arbeit!
+            </li>
+            <!-- Weitere Updates hier einfügen -->
+        </ul>
+    </div>
+
+    <!-- Events Section -->
+    <div class="section">
+        <h2 class="section-title">Geplante Events</h2>
+        <ul class="events-list">
+            <li>
+                <span class="event-date">0.0.0</span>
+                <strong>Comming Soon</strong><br>
+                <span class="event-info"></span>
+            </li>
+            <li>
+                <span class="event-date">0.0.0</span>
+                <strong>Comming Soon</strong><br>
+                <span class="event-info"></span>
+            </li>
+            <!-- Weitere Events hier einfügen -->
+        </ul>
+    </div>
+
+    <!-- Game Info -->
+    <div class="section">
+        <h2 class="section-title">Über das Spiel</h2>
+        <p>
+            Willkommen zu <b>99 Nächte im Supermarkt</b>! Überlebe 99 Nächte voller Chaos, Abenteuer und unerwarteter Ereignisse im Supermarkt.<br>
+            <b>Features:</b>
+        </p>
+        <ul>
+            <li>🌙 Überlebe jede Nacht mit verschiedenen Herausforderungen</li>
+            <li>🛒 Sammle Items, Power-Ups & entdecke Geheimnisse</li>
+            <li>🏆 Leaderboards, Belohnungen & tägliche Quests</li>
+            <li>👥 Spiele mit Freunden oder solo</li>
+            <li>🎉 Regelmäßige Events & Updates</li>
+        </ul>
+    </div>
+
+    <!-- Play Link -->
+    <div class="section">
+        <h2 class="section-title">Jetzt ausprobieren</h2>
+        <a class="roblox-link" href="https://www.roblox.com/games/123456789/99-Nights-in-the-Supermarkt" target="_blank">
+            Zum Roblox-Spiel
+        </a>
+    </div>
+
+    <!-- Contact -->
+    <div class="section">
+        <h2 class="section-title">Kontakt & Feedback</h2>
+        <p>Fragen, Wünsche oder Bugs? Schreib uns auf Discord: <b>thereal_mossystoneyt</b> oder im Discord-Server!</p>
+    </div>
+
+    <div class="footer">
+        &copy; 2025 99 Nächte im Supermarkt &nbsp;|&nbsp; Roblox Game Offizielle
+    </div>
+</div>
+<script>
+    // Nacht-Zähler (Demo: bei jedem Besuch +1, max 100, im localStorage)
+    let nights = Number(localStorage.supermarktNights||"0");
+    if(nights<99) nights++;
+    localStorage.supermarktNights = nights;
+    document.getElementById("nightCount").textContent = "Du hast " + nights + " Nacht" + (nights==1?"":"e") + " im Supermarkt überlebt!";
+</script>
+</body>
+</html>
