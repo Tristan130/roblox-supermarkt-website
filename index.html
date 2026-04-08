@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Für dich ♡</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&family=Dancing+Script:wght@400;500;600;700&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: #0a0a1a;
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #f0e6ff;
+        }
+
+        /* ============ STARFIELD BACKGROUND ============ */
+        .stars {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 0;
+        }
+        .star {
+            position: absolute; border-radius: 50%; background: #fff;
+            animation: twinkle ease-in-out infinite alternate;
+        }
+        @keyframes twinkle {
+            0% { opacity: 0.2; transform: scale(0.8); }
+            100% { opacity: 1; transform: scale(1.2); }
+        }
+
+        /* ============ SCREEN 1: LANDING WITH HEART ============ */
+        .screen { display: none; min-height: 100vh; position: relative; z-index: 10; }
+        .screen.active { display: flex; }
+
+        #landing {
+            flex-direction: column; align-items: center; justify-content: center;
+            text-align: center; padding: 20px;
+            animation: fadeIn 1s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; } to { opacity: 1; }
+        }
+
+        .landing-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(1.2rem, 4vw, 1.6rem);
+            color: rgba(255, 180, 210, 0.8);
+            margin-bottom: 40px;
+            animation: fadeIn 2s ease;
+        }
+
+        .main-heart {
+            width: 120px; height: 120px;
+            cursor: pointer;
+            position: relative;
+            animation: heartbeat 1.5s ease-in-out infinite;
+            filter: drop-shadow(0 0 20px rgba(255, 50, 100, 0.6));
+            transition: transform 0.3s ease;
+        }
+        .main-heart:hover { transform: scale(1.15); }
+        .main-heart:active { transform: scale(0.95); }
+
+        .main-heart svg { width: 100%; height: 100%; }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); filter: drop-shadow(0 0 20px rgba(255, 50, 100, 0.6)); }
+            15% { transform: scale(1.12); filter: drop-shadow(0 0 35px rgba(255, 50, 100, 0.9)); }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.08); filter: drop-shadow(0 0 30px rgba(255, 50, 100, 0.8)); }
+        }
+
+        .tap-hint {
+            margin-top: 30px;
+            font-size: 0.9rem;
+            color: rgba(255, 180, 210, 0.5);
+            animation: pulse-opacity 2s ease-in-out infinite;
+        }
+        @keyframes pulse-opacity {
+            0%, 100% { opacity: 0.4; } 50% { opacity: 1; }
+        }
+
+        /* ============ SCREEN 2: TOPICS MENU ============ */
+        #topics {
+            flex-direction: column; align-items: center;
+            padding: 40px 20px 100px; min-height: 100vh;
+        }
+
+        .topics-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(1.6rem, 5vw, 2.2rem);
+            color: #ffb4d2;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .topics-subtitle {
+            font-size: 0.9rem;
+            color: rgba(255, 180, 210, 0.5);
+            margin-bottom: 35px;
+            text-align: center;
+        }
+
+        .progress-bar-container {
+            width: 100%; max-width: 400px;
+            height: 6px; background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px; margin-bottom: 30px;
+            overflow: hidden;
+        }
+        .progress-bar-fill {
+            height: 100%; width: 0%;
+            background: linear-gradient(90deg, #ff4d8a, #c471f5);
+            border-radius: 3px;
+            transition: width 0.6s ease;
+        }
+
+        .topic-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            width: 100%; max-width: 420px;
+        }
+
+        .topic-card {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 180, 210, 0.12);
+            border-radius: 20px;
+            padding: 24px 16px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .topic-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(255, 77, 138, 0.4);
+            box-shadow: 0 8px 30px rgba(255, 50, 100, 0.15);
+        }
+        .topic-card:active { transform: scale(0.96); }
+
+        .topic-card .topic-emoji {
+            font-size: 2.2rem; margin-bottom: 10px; display: block;
+        }
+        .topic-card .topic-label {
+            font-size: 0.85rem; font-weight: 600; color: #ffb4d2;
+            line-height: 1.3;
+        }
+
+        .topic-card.viewed {
+            border-color: rgba(255, 77, 138, 0.35);
+            background: rgba(255, 77, 138, 0.08);
+        }
+        .topic-card.viewed::after {
+            content: '✓';
+            position: absolute; top: 8px; right: 10px;
+            font-size: 0.75rem; color: #ff4d8a;
+            background: rgba(255, 77, 138, 0.2);
+            width: 20px; height: 20px;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+        }
+
+        /* ============ SCREEN 3: TOPIC DETAIL ============ */
+        #detail {
+            flex-direction: column; align-items: center;
+            padding: 30px 20px 100px; min-height: 100vh;
+        }
+
+        .back-btn {
+            align-self: flex-start;
+            background: none; border: none;
+            color: rgba(255, 180, 210, 0.6);
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1rem; cursor: pointer;
+            padding: 10px 0; margin-bottom: 20px;
+            display: flex; align-items: center; gap: 6px;
+            transition: color 0.3s;
+        }
+        .back-btn:hover { color: #ffb4d2; }
+
+        .detail-emoji {
+            font-size: 3rem; margin-bottom: 16px; text-align: center;
+            display: block;
+        }
+
+        .detail-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(1.5rem, 5vw, 2rem);
+            color: #ffb4d2;
+            margin-bottom: 24px; text-align: center;
+        }
+
+        .detail-content {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 180, 210, 0.1);
+            border-radius: 24px;
+            padding: 32px 24px;
+            max-width: 500px; width: 100%;
+            animation: slideUp 0.5s ease;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .detail-content p {
+            font-size: 1.05rem; line-height: 1.9; font-weight: 300;
+            color: rgba(240, 230, 255, 0.9);
+            margin-bottom: 16px;
+        }
+        .detail-content p:last-child { margin-bottom: 0; }
+
+        /* ============ SCREEN 4: FINAL MESSAGE ============ */
+        #final {
+            flex-direction: column; align-items: center; justify-content: center;
+            padding: 40px 20px; min-height: 100vh; text-align: center;
+        }
+
+        .final-unlock {
+            animation: unlockGlow 2s ease;
+        }
+        @keyframes unlockGlow {
+            0% { opacity: 0; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .final-heart-icon {
+            font-size: 4rem; margin-bottom: 20px; display: block;
+            animation: heartbeat 1.5s ease-in-out infinite;
+            filter: drop-shadow(0 0 25px rgba(255, 50, 100, 0.7));
+        }
+
+        .final-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(1.8rem, 6vw, 2.8rem);
+            background: linear-gradient(135deg, #ff4d8a, #ff8ec4, #c471f5);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 30px;
+        }
+
+        .final-message {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 77, 138, 0.25);
+            border-radius: 24px;
+            padding: 36px 28px;
+            max-width: 500px; width: 100%;
+            margin-bottom: 30px;
+            animation: slideUp 1s ease 0.3s backwards;
+        }
+        .final-message p {
+            font-size: 1.1rem; line-height: 2; font-weight: 300;
+            color: rgba(240, 230, 255, 0.95);
+            margin-bottom: 18px;
+        }
+        .final-message p:last-child { margin-bottom: 0; }
+
+        .final-signature {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.4rem;
+            color: #ff8ec4;
+            margin-top: 10px;
+            animation: fadeIn 2s ease 1s backwards;
+        }
+
+        /* ============ FLOATING HEARTS EFFECT ============ */
+        .floating-heart {
+            position: fixed; pointer-events: none; z-index: 9999;
+            animation: floatHeart 3.5s ease-out forwards;
+            opacity: 0;
+        }
+        @keyframes floatHeart {
+            0% { opacity: 1; transform: translateY(0) scale(0.5) rotate(0deg); }
+            50% { opacity: 0.8; transform: translateY(-40vh) scale(1.1) rotate(15deg); }
+            100% { opacity: 0; transform: translateY(-80vh) scale(0.6) rotate(-10deg); }
+        }
+
+        /* ============ SCREEN TRANSITIONS ============ */
+        .screen-enter {
+            animation: screenIn 0.6s ease;
+        }
+        @keyframes screenIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Starfield -->
+    <div class="stars" id="stars"></div>
+
+    <!-- SCREEN 1: LANDING -->
+    <div class="screen active" id="landing">
+        <p class="landing-text">Ich habe etwas für dich...</p>
+        <div class="main-heart" onclick="openTopics()" aria-label="Herz antippen zum Starten">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="heartGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#ff4d8a"/>
+                        <stop offset="50%" style="stop-color:#ff2d6a"/>
+                        <stop offset="100%" style="stop-color:#e0245e"/>
+                    </linearGradient>
+                </defs>
+                <path d="M50 88 C25 65, 2 45, 2 28 C2 14, 14 2, 28 2 C38 2, 46 8, 50 18 C54 8, 62 2, 72 2 C86 2, 98 14, 98 28 C98 45, 75 65, 50 88Z" fill="url(#heartGrad)"/>
+            </svg>
+        </div>
+        <p class="tap-hint">Tippe auf das Herz ♡</p>
+    </div>
+
+    <!-- SCREEN 2: TOPICS -->
+    <div class="screen" id="topics">
+        <h1 class="topics-title">Was ich dir sagen möchte</h1>
+        <p class="topics-subtitle">Tippe auf ein Thema</p>
+        <div class="progress-bar-container">
+            <div class="progress-bar-fill" id="progressBar"></div>
+        </div>
+        <div class="topic-grid" id="topicGrid">
+            <!-- Cards generated by JS -->
+        </div>
+    </div>
+
+    <!-- SCREEN 3: TOPIC DETAIL -->
+    <div class="screen" id="detail">
+        <button class="back-btn" onclick="goBack()">← Zurück</button>
+        <span class="detail-emoji" id="detailEmoji"></span>
+        <h2 class="detail-title" id="detailTitle"></h2>
+        <div class="detail-content" id="detailContent"></div>
+    </div>
+
+    <!-- SCREEN 4: FINAL MESSAGE -->
+    <div class="screen" id="final">
+        <div class="final-unlock">
+            <span class="final-heart-icon">💗</span>
+            <h1 class="final-title">Bevor du gehst...</h1>
+            <div class="final-message" id="finalMessage"></div>
+            <p class="final-signature">Von ganzem Herzen, für dich ♡</p>
+        </div>
+    </div>
+
+    <script>
+        // ===== TOPIC DATA =====
+        const topics = [
+            {
+                id: 'smile',
+                emoji: '😊',
+                label: 'Dein Lächeln',
+                title: 'Dein Lächeln',
+                content: `<p>Weißt du, was mich jedes Mal fertig macht? Dein Lächeln. Ernsthaft. Es gibt Momente, in denen du lachst und ich vergesse für eine Sekunde alles um mich herum.</p>
+                <p>Dein Lächeln ist nicht einfach nur schön — es ist wie ein Gefühl. Es fühlt sich an wie Sonnenschein an einem kalten Tag. Wie der Moment, wenn nach einem langen Regen endlich die Sonne rauskommt.</p>
+                <p>Und das Verrückte ist: Du weißt gar nicht, was du in dem Moment mit mir machst. Du lachst einfach — und meine ganze Welt wird heller. ✨</p>`
+            },
+            {
+                id: 'eyes',
+                emoji: '✨',
+                label: 'Deine Augen',
+                title: 'Deine Augen',
+                content: `<p>Ich weiß nicht, ob dir das schon mal jemand so gesagt hat, aber deine Augen... die erzählen Geschichten. Wenn ich dich ansehe, sehe ich nicht nur eine Farbe — ich sehe Wärme, Tiefe und so viel Gefühl.</p>
+                <p>Manchmal erwische ich mich dabei, wie ich dir in die Augen schaue und einfach nicht wegsehen kann. Nicht weil ich es muss, sondern weil ich es will.</p>
+                <p>Deine Augen sind wie ein Ort, an dem man sich sicher fühlt. Ein Zuhause, das man nicht erklären kann — man fühlt es einfach. 💫</p>`
+            },
+            {
+                id: 'voice',
+                emoji: '🎧',
+                label: 'Deine Stimme',
+                title: 'Deine Stimme',
+                content: `<p>Es gibt Stimmen, die man hört — und es gibt Stimmen, die man fühlt. Deine gehört zu den zweiten.</p>
+                <p>Wenn du redest, wird alles ruhiger in mir. Wenn du lachst, schlägt mein Herz schneller. Und wenn du meinen Namen sagst... dann klingt er plötzlich besonders.</p>
+                <p>Ich könnte dir stundenlang zuhören, egal worüber du redest. Deine Stimme ist für mich wie Musik — sie berührt etwas in mir, das ich mit Worten nicht beschreiben kann. 🤍</p>`
+            },
+            {
+                id: 'moments',
+                emoji: '💭',
+                label: 'Unsere Momente',
+                title: 'Unsere Momente',
+                content: `<p>Jeder einzelne Moment mit dir ist in meinem Kopf gespeichert. Nicht weil ich es versuche — sondern weil mein Herz sich weigert, auch nur eine Sekunde davon zu vergessen.</p>
+                <p>Die langen Gespräche. Die kurzen Blicke. Das Lachen über Dinge, die nur wir beide verstehen. Die Stille, die sich zwischen uns nie komisch angefühlt hat.</p>
+                <p>Jeder dieser Momente ist für mich ein Schatz. Und ich würde keinen einzigen davon tauschen wollen. Nicht für die ganze Welt. 🌙</p>`
+            },
+            {
+                id: 'why',
+                emoji: '💕',
+                label: 'Warum gerade du',
+                title: 'Warum gerade du',
+                content: `<p>Ich habe mich oft gefragt, warum ausgerechnet du. Warum du der Mensch bist, an den ich denke, wenn ich morgens aufwache. Warum du der Mensch bist, mit dem ich abends am liebsten schreiben würde.</p>
+                <p>Und weißt du, was die Antwort ist? Es gibt keine logische Erklärung. Es ist einfach so. Du bist du — und genau das reicht. Genau das ist alles.</p>
+                <p>Du bist nicht perfekt. Aber du bist perfekt für mein Herz. Und das ist so viel mehr. 🥺</p>`
+            },
+            {
+                id: 'miss',
+                emoji: '🌙',
+                label: 'Wenn du fehlst',
+                title: 'Wenn du nicht da bist',
+                content: `<p>Es gibt Momente, in denen du nicht da bist — und ich merke erst dann, wie viel du eigentlich ausmachst. Wie sehr du meinen Tag veränderst, einfach dadurch, dass du existierst.</p>
+                <p>Wenn du nicht schreibst, wird es still. Nicht nur auf meinem Handy — sondern in mir. Es fehlt etwas. Und dieses Etwas bist du.</p>
+                <p>Du fehlst mir nicht nur, wenn du weg bist. Du fehlst mir manchmal sogar, wenn du direkt neben mir bist — weil ich weiß, dass der Moment irgendwann vorbeigeht. 😔💗</p>`
+            }
+        ];
+
+        let viewedTopics = new Set();
+        let allViewedTriggered = false;
+
+        // ===== STARFIELD =====
+        (function createStars() {
+            const c = document.getElementById('stars');
+            for (let i = 0; i < 60; i++) {
+                const s = document.createElement('div');
+                s.className = 'star';
+                const size = Math.random() * 2.5 + 0.5;
+                s.style.width = size + 'px';
+                s.style.height = size + 'px';
+                s.style.left = Math.random() * 100 + '%';
+                s.style.top = Math.random() * 100 + '%';
+                s.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                s.style.animationDelay = (Math.random() * 3) + 's';
+                c.appendChild(s);
+            }
+        })();
+
+        // ===== SCREEN MANAGEMENT =====
+        function showScreen(id) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            const screen = document.getElementById(id);
+            screen.classList.add('active');
+            screen.classList.remove('screen-enter');
+            void screen.offsetWidth;
+            screen.classList.add('screen-enter');
+            window.scrollTo(0, 0);
+        }
+
+        // ===== LANDING -> TOPICS =====
+        function openTopics() {
+            spawnHearts(15);
+            setTimeout(() => showScreen('topics'), 300);
+            renderTopics();
+        }
+
+        // ===== RENDER TOPIC CARDS =====
+        function renderTopics() {
+            const grid = document.getElementById('topicGrid');
+            grid.innerHTML = '';
+            topics.forEach((t, i) => {
+                const card = document.createElement('div');
+                card.className = 'topic-card' + (viewedTopics.has(t.id) ? ' viewed' : '');
+                card.style.animationDelay = (i * 0.1) + 's';
+                card.innerHTML = `<span class="topic-emoji">${t.emoji}</span><span class="topic-label">${t.label}</span>`;
+                card.onclick = () => openDetail(t.id);
+                grid.appendChild(card);
+            });
+            updateProgress();
+        }
+
+        // ===== PROGRESS BAR =====
+        function updateProgress() {
+            const pct = (viewedTopics.size / topics.length) * 100;
+            document.getElementById('progressBar').style.width = pct + '%';
+        }
+
+        // ===== OPEN TOPIC DETAIL =====
+        function openDetail(id) {
+            const t = topics.find(x => x.id === id);
+            if (!t) return;
+
+            viewedTopics.add(id);
+            document.getElementById('detailEmoji').textContent = t.emoji;
+            document.getElementById('detailTitle').textContent = t.title;
+            document.getElementById('detailContent').innerHTML = t.content;
+
+            showScreen('detail');
+        }
+
+        // ===== BACK TO TOPICS =====
+        function goBack() {
+            showScreen('topics');
+            renderTopics();
+
+            // Check if all topics viewed
+            if (viewedTopics.size === topics.length && !allViewedTriggered) {
+                allViewedTriggered = true;
+                setTimeout(() => {
+                    openFinalMessage();
+                }, 1200);
+            }
+        }
+
+        // ===== FINAL MESSAGE =====
+        function openFinalMessage() {
+            const finalHTML = `
+                <p>Ich weiß, das hier ist vielleicht unerwartet. Vielleicht fragst du dich gerade, warum ich das gemacht habe. Und die Antwort ist ganz einfach:</p>
+                <p><strong>Weil du es verdienst, zu wissen, was du für mich bedeutest.</strong></p>
+                <p>Du bist nicht irgendein Mensch in meinem Leben. Du bist DER Mensch. Der Mensch, an den ich denke, wenn ein Lied schön ist. Der Mensch, dem ich als erstes schreiben will, wenn etwas Gutes passiert. Und auch wenn etwas Schlechtes passiert.</p>
+                <p>Ich weiß nicht, was die Zukunft bringt. Ich weiß nicht, ob du das hier genauso fühlst wie ich. Aber ich weiß eins mit absoluter Sicherheit:</p>
+                <p><strong>Du hast mein Herz berührt, wie es kein anderer Mensch jemals geschafft hat.</strong></p>
+                <p>Du musst damit nichts machen. Du musst nichts sagen. Ich wollte nur, dass du weißt: Es gibt einen Menschen auf dieser Welt, für den du alles bist. Und dieser Mensch bin ich.</p>
+                <p>Danke, dass es dich gibt. Danke, dass du so bist, wie du bist. Verändere dich niemals — denn du bist jetzt schon alles, was man sich wünschen kann. 💗</p>
+            `;
+
+            document.getElementById('finalMessage').innerHTML = finalHTML;
+            showScreen('final');
+            spawnHearts(50);
+
+            // Continuous hearts for the final screen
+            let heartInterval = setInterval(() => {
+                if (!document.getElementById('final').classList.contains('active')) {
+                    clearInterval(heartInterval);
+                    return;
+                }
+                spawnHearts(3);
+            }, 2000);
+        }
+
+        // ===== HEART EFFECT =====
+        function spawnHearts(count) {
+            const emojis = ['❤️','💗','💕','💖','💓','🤍','✨'];
+            for (let i = 0; i < count; i++) {
+                setTimeout(() => {
+                    const h = document.createElement('div');
+                    h.className = 'floating-heart';
+                    h.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                    h.style.left = (Math.random() * 100) + 'vw';
+                    h.style.top = (70 + Math.random() * 25) + 'vh';
+                    h.style.fontSize = (Math.random() * 1.2 + 0.8) + 'rem';
+                    document.body.appendChild(h);
+                    setTimeout(() => h.remove(), 4000);
+                }, i * 100);
+            }
+        }
+    </script>
+
+</body>
+</html>
