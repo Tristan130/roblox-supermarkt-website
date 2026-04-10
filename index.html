@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liebe liegt in der Luft</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Quicksand:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Floating hearts background -->
+    <div class="hearts-bg" id="heartsBg"></div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="title fade-in">Liebe liegt in der Luft</h1>
+            <p class="subtitle fade-in delay-1">&hearts; F&uuml;r immer und ewig &hearts;</p>
+            <div class="scroll-indicator fade-in delay-2">
+                <span>&#8595;</span>
+            </div>
+        </div>
+        <div class="hero-heart pulse">
+            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                <path d="M100 180 C60 140, 0 100, 0 60 C0 20, 40 0, 70 0 C85 0, 95 10, 100 20 C105 10, 115 0, 130 0 C160 0, 200 20, 200 60 C200 100, 140 140, 100 180Z" fill="url(#heartGradient)"/>
+                <defs>
+                    <linearGradient id="heartGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#ff6b9d"/>
+                        <stop offset="100%" style="stop-color:#c44569"/>
+                    </linearGradient>
+                </defs>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Love Quote Section -->
+    <section class="section quotes-section">
+        <h2 class="section-title slide-in">Liebeszitate</h2>
+        <div class="quotes-container">
+            <div class="quote-card slide-in-left">
+                <div class="quote-icon">&hearts;</div>
+                <p class="quote-text">&bdquo;Liebe ist nicht das, was man erwartet zu bekommen, sondern das, was man bereit ist zu geben.&ldquo;</p>
+                <span class="quote-author">&mdash; Katharine Hepburn</span>
+            </div>
+            <div class="quote-card slide-in-right">
+                <div class="quote-icon">&hearts;</div>
+                <p class="quote-text">&bdquo;In deinen Armen habe ich alles gefunden, was ich jemals gesucht habe.&ldquo;</p>
+                <span class="quote-author">&mdash; Unbekannt</span>
+            </div>
+            <div class="quote-card slide-in-left">
+                <div class="quote-icon">&hearts;</div>
+                <p class="quote-text">&bdquo;Die Liebe besteht nicht darin, dass man einander anschaut, sondern dass man gemeinsam in dieselbe Richtung blickt.&ldquo;</p>
+                <span class="quote-author">&mdash; Antoine de Saint-Exup&eacute;ry</span>
+            </div>
+            <div class="quote-card slide-in-right">
+                <div class="quote-icon">&hearts;</div>
+                <p class="quote-text">&bdquo;Wo Liebe ist, da ist auch Leben.&ldquo;</p>
+                <span class="quote-author">&mdash; Mahatma Gandhi</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Love Story Timeline -->
+    <section class="section timeline-section">
+        <h2 class="section-title slide-in">Unsere Liebesgeschichte</h2>
+        <div class="timeline">
+            <div class="timeline-item fade-in">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h3>Der erste Blick</h3>
+                    <p>Manchmal reicht ein einziger Moment, um zu wissen, dass sich alles ver&auml;ndert hat.</p>
+                </div>
+            </div>
+            <div class="timeline-item fade-in">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h3>Schmetterlinge im Bauch</h3>
+                    <p>Jedes L&auml;cheln, jede Ber&uuml;hrung &ndash; alles f&uuml;hlt sich magisch an.</p>
+                </div>
+            </div>
+            <div class="timeline-item fade-in">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h3>Hand in Hand</h3>
+                    <p>Zusammen durch alle H&ouml;hen und Tiefen &ndash; gemeinsam sind wir st&auml;rker.</p>
+                </div>
+            </div>
+            <div class="timeline-item fade-in">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h3>F&uuml;r immer</h3>
+                    <p>Die sch&ouml;nste Reise ist die, die niemals endet.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Love Letter Section -->
+    <section class="section letter-section">
+        <div class="envelope fade-in">
+            <div class="envelope-flap"></div>
+            <div class="letter">
+                <h2>Ein Liebesbrief</h2>
+                <p>
+                    Mein Schatz,<br><br>
+                    Jeden Tag mit dir ist ein Geschenk. Dein L&auml;cheln erhellt meine dunkelsten Tage
+                    und deine Liebe gibt mir Fl&uuml;gel.<br><br>
+                    Du bist mein Zuhause, mein Gl&uuml;ck, mein Alles.<br><br>
+                    In Liebe, f&uuml;r immer dein. &hearts;
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Countdown / Love Counter -->
+    <section class="section counter-section">
+        <h2 class="section-title slide-in">Liebe z&auml;hlen</h2>
+        <div class="love-counter fade-in">
+            <div class="counter-item">
+                <span class="counter-number" id="heartbeats">0</span>
+                <span class="counter-label">Herzschl&auml;ge f&uuml;r dich</span>
+            </div>
+            <div class="counter-item">
+                <span class="counter-number" id="kisses">0</span>
+                <span class="counter-label">K&uuml;sse gesendet</span>
+            </div>
+            <div class="counter-item">
+                <span class="counter-number" id="stars">0</span>
+                <span class="counter-label">Sterne vom Himmel</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Section -->
+    <section class="section interactive-section">
+        <h2 class="section-title slide-in">Mach Liebe sichtbar</h2>
+        <p class="interactive-hint fade-in">Klicke irgendwo, um Herzen zu erzeugen!</p>
+        <button class="love-button fade-in" id="loveBtn">
+            <span>&hearts;</span> Ich liebe dich! <span>&hearts;</span>
+        </button>
+        <div class="love-explosion" id="loveExplosion"></div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>Mit &hearts; gemacht</p>
+        <div class="footer-hearts">
+            <span class="mini-heart">&hearts;</span>
+            <span class="mini-heart">&hearts;</span>
+            <span class="mini-heart">&hearts;</span>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
